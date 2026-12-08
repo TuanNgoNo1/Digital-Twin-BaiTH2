@@ -2192,6 +2192,10 @@ public class PLCController_v2 : MonoBehaviour
 
         if (hasCustomCompatibilityUrl)
             piBaseUrl = url.Substring(0, url.Length - controlEndpoint.Length);
+
+        piBaseUrl = LabUrl.Resolve(piBaseUrl);
+        telemetryBaseUrl = LabUrl.Resolve(telemetryBaseUrl);
+        url = LabUrl.Resolve(url);
     }
 
     private static bool IsLegacyGatewayUrl(string value)
