@@ -6,7 +6,7 @@ using UnityEngine.Networking;
 public class MjpegStreamer : MonoBehaviour
 {
     private const string DefaultStreamUrl =
-        "http://103.238.69.131:8080/cam/snapshot.jpg";
+        "http://103.238.69.131:8080/cam1/snapshot.jpg";
 
     [Header("Cấu hình kết nối")]
     public string streamUrl = DefaultStreamUrl;
@@ -14,16 +14,10 @@ public class MjpegStreamer : MonoBehaviour
 
     void Start()
     {
-        if (
-            string.IsNullOrWhiteSpace(streamUrl)
-            || streamUrl.IndexOf(
-                "unacquiescent-quiana-excepable.ngrok-free.dev",
-                System.StringComparison.OrdinalIgnoreCase
-            ) >= 0
-        )
-        {
+        if (string.IsNullOrWhiteSpace(streamUrl))
             streamUrl = DefaultStreamUrl;
-        }
+
+        streamUrl = LabUrl.Resolve(streamUrl);
 
         if (displayImage == null) displayImage = GetComponent<RawImage>();
         StartCoroutine(GetStream());
